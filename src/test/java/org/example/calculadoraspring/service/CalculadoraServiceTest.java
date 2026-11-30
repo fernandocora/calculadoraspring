@@ -90,6 +90,25 @@ class CalculadoraServiceTest {
     }
 
     @Test
+    void somaComTresValores() {
+        CalcularRequest request = request(1.0, 2.0, 1);
+        request.setValor3(3.0);
+
+        CalcularResponse response = service.calcular(request);
+
+        assertEquals(6.0, response.getResultado(), 0.0);
+        assertEquals("Resultado da soma: 1 + 2 + 3 = 6.", response.getMensagem());
+    }
+
+    @Test
+    void divisaoComValor3ZeroLancaExcecao() {
+        CalcularRequest request = request(10.0, 2.0, 4);
+        request.setValor3(0.0);
+
+        assertThrows(DivisaoPorZeroException.class, () -> service.calcular(request));
+    }
+
+    @Test
     void somaResultadoNaN() {
         CalcularResponse response =
                 service.calcular(request(Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, 1));
