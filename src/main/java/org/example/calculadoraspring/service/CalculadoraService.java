@@ -22,7 +22,7 @@ public class CalculadoraService {
             throw new DivisaoPorZeroException();
         }
 
-        Double resultado = operacao.aplicar(valor1, valor2);
+        Double resultado = arredondar(operacao.aplicar(valor1, valor2), request.getDecimais());
 
         return criarResponseResultado(operacao, valor1, valor2, resultado);
     }
@@ -52,5 +52,13 @@ public class CalculadoraService {
             return String.valueOf(valor.longValue());
         }
         return valor.toString();
+    }
+
+    private Double arredondar(Double resultado, Integer decimais) {
+        if (decimais == null || resultado.isNaN() || resultado.isInfinite()) {
+            return resultado;
+        }
+        double fator = Math.pow(10, decimais);
+        return Math.round(resultado * fator) / fator;
     }
 }

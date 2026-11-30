@@ -20,4 +20,8 @@ public class CalcularRequest {
     @Max(value = 4, message = "O campo opt deve estar entre 0 e 4.")
     private Integer opt;
 
+    @Min(0)
+    @Max(10)
+    private Integer decimais;
+
 }
