@@ -6,6 +6,9 @@ import org.example.calculadoraspring.enums.Operacao;
 import org.example.calculadoraspring.exception.DivisaoPorZeroException;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 @Service
 public class CalculadoraService {
 
@@ -54,11 +57,13 @@ public class CalculadoraService {
         return valor.toString();
     }
 
+
     private Double arredondar(Double resultado, Integer decimais) {
         if (decimais == null || resultado.isNaN() || resultado.isInfinite()) {
             return resultado;
         }
-        double fator = Math.pow(10, decimais);
-        return Math.round(resultado * fator) / fator;
+        return BigDecimal.valueOf(resultado)
+                .setScale(decimais, RoundingMode.HALF_UP)
+                .doubleValue();
     }
 }
