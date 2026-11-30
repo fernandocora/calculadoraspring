@@ -18,7 +18,8 @@ public class AutenticacaoService {
     }
 
     public AutenticarResponse autenticar(AutenticarRequest request) {
-        String token = jwtUtil.generateToken(request.getUsuario(), request.getSenha());
+        boolean lembrar = "Sim".equals(request.getLembrar());
+        String token = jwtUtil.generateToken(request.getUsuario(), request.getSenha(), lembrar);
         String expiraEm = Instant.now()
                 .plus(jwtUtil.getExpiracaoMinutos(), ChronoUnit.MINUTES)
                 .toString();

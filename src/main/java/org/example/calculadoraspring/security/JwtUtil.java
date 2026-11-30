@@ -20,11 +20,17 @@ public class JwtUtil {
 
     @Getter
     @Value("${jwt.expiracao-minutos}")
-    private long expiracaoMinutos;
+    private Long expiracaoMinutos;
 
-    public String generateToken(String usuario, String senha) {
+    public String generateToken(String usuario, String senha, boolean lembrar) {
+        long minutos = expiracaoMinutos;
+
+        if (lembrar) {
+            minutos = 24 * 60;
+        }
+
         Date agora = new Date();
-        Date expiracao = new Date(agora.getTime() + expiracaoMinutos * 60_000L);
+        Date expiracao = new Date(agora.getTime() + minutos * 60_000L);
 
         return Jwts.builder()
                 .setSubject(usuario)
