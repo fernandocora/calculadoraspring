@@ -6,27 +6,30 @@ import org.example.calculadoraspring.enums.Operacao;
 import org.example.calculadoraspring.exception.DivisaoPorZeroException;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 @Service
 public class CalculadoraService {
 
     public CalcularResponse calcular(CalcularRequest request) {
 
         Operacao operacao = Operacao.fromCodigo(request.getOpt());
-        Double valor1 = request.getValor1();
-        Double valor2 = request.getValor2();
-        Double valor3 = request.getValor3();
+        BigDecimal valor1 = request.getValor1();
+        BigDecimal valor2 = request.getValor2();
+        BigDecimal valor3 = request.getValor3();
 
         if (operacao == Operacao.VALIDAR) {
-            return criarResponseValidacao(operacao, valor1, valor2);
+            return criarResponseValidacao(operacao, valor1, valor2, valor3);
         }
-        if (operacao == Operacao.DIVISAO && valor2 == 0.0) {
+        if (operacao == Operacao.DIVISAO && valor2.signum() == 0) {
             throw new DivisaoPorZeroException();
         }
-        if (operacao == Operacao.DIVISAO && valor3 != null && valor3 == 0.0) {
+        if (operacao == Operacao.DIVISAO && valor3 != null && valor3.signum() == 0) {
             throw new DivisaoPorZeroException();
         }
 
-        Double resultado = operacao.aplicar(valor1, valor2);
+        BigDecimal resultado = operacao.aplicar(valor1, valor2);
 
         if (valor3 != null) {
             resultado = operacao.aplicar(resultado, valor3);
@@ -37,13 +40,13 @@ public class CalculadoraService {
         return criarResponseResultado(operacao, valor1, valor2, valor3, resultado);
     }
 
-    private CalcularResponse criarResponseValidacao(Operacao operacao, Double valor1, Double valor2) {
+    private CalcularResponse criarResponseValidacao(Operacao operacao, BigDecimal valor1, BigDecimal valor2, BigDecimal valor3) {
         String mensagem = String.format("Valores válidos: valor1 = %s, valor2 = %s.", formatar(valor1), formatar(valor2));
-        return new CalcularResponse(operacao.name(), valor1, valor2, null, mensagem);
+        return new CalcularResponse(operacao.name(), valor1, valor2, valor3, null, mensagem);
     }
 
-    private CalcularResponse criarResponseResultado(Operacao operacao, Double valor1, Double valor2,
-                                                    Double valor3, Double resultado) {
+    private CalcularResponse criarResponseResultado(Operacao operacao, BigDecimal valor1, BigDecimal valor2,
+                                                    BigDecimal valor3, BigDecimal resultado) {
         String expressao = formatar(valor1) + " " + operacao.getSimbolo() + " " + formatar(valor2);
         if (valor3 != null) {
             expressao += " " + operacao.getSimbolo() + " " + formatar(valor3);
@@ -55,16 +58,17 @@ public class CalculadoraService {
                 expressao,
                 formatar(resultado)
         );
-        return new CalcularResponse(operacao.name(), valor1, valor2, resultado, mensagem);
+        return new CalcularResponse(operacao.name(), valor1, valor2, valor3, resultado, mensagem);
     }
 
-    private String formatar(Double valor) {
-        if (valor.isInfinite() || valor.isNaN()) {
-            return valor.toString();
+    private String formatar(BigDecimal valor) {
+        return valor.stripTrailingZeros().toPlainString();
+    }
+
+    private BigDecimal arredondar(BigDecimal resultado, Integer decimais) {
+        if (decimais == null) {
+            return resultado;
         }
-        if (valor == Math.floor(valor)) {
-            return String.valueOf(valor.longValue());
-        }
-        return valor.toString();
+        return resultado.setScale(decimais, RoundingMode.HALF_UP);
     }
 }
