@@ -15,27 +15,27 @@ public class CalculadoraService {
     public CalcularResponse calcular(CalcularRequest request) {
 
         Operacao operacao = Operacao.fromCodigo(request.getOpt());
-        Double valor1 = request.getValor1();
-        Double valor2 = request.getValor2();
+        BigDecimal valor1 = request.getValor1();
+        BigDecimal valor2 = request.getValor2();
 
         if (operacao == Operacao.VALIDAR) {
             return criarResponseValidacao(operacao, valor1, valor2);
         }
-        if (operacao == Operacao.DIVISAO && valor2 == 0.0) {
+        if (operacao == Operacao.DIVISAO && valor2.signum() == 0) {
             throw new DivisaoPorZeroException();
         }
 
-        Double resultado = arredondar(operacao.aplicar(valor1, valor2), request.getDecimais());
+        BigDecimal resultado = arredondar(operacao.aplicar(valor1, valor2), request.getDecimais());
 
         return criarResponseResultado(operacao, valor1, valor2, resultado);
     }
 
-    private CalcularResponse criarResponseValidacao(Operacao operacao, Double valor1, Double valor2) {
+    private CalcularResponse criarResponseValidacao(Operacao operacao, BigDecimal valor1, BigDecimal valor2) {
         String mensagem = String.format("Valores válidos: valor1 = %s, valor2 = %s.", formatar(valor1), formatar(valor2));
         return new CalcularResponse(operacao.name(), valor1, valor2, null, mensagem);
     }
 
-    private CalcularResponse criarResponseResultado(Operacao operacao, Double valor1, Double valor2, Double resultado) {
+    private CalcularResponse criarResponseResultado(Operacao operacao, BigDecimal valor1, BigDecimal valor2, BigDecimal resultado) {
         String mensagem = String.format(
                 "Resultado da %s: %s %s %s = %s.",
                 operacao.getDescricao(),
@@ -47,23 +47,16 @@ public class CalculadoraService {
         return new CalcularResponse(operacao.name(), valor1, valor2, resultado, mensagem);
     }
 
-    private String formatar(Double valor) {
-        if (valor.isInfinite() || valor.isNaN()) {
-            return valor.toString();
-        }
-        if (valor == Math.floor(valor)) {
-            return String.valueOf(valor.longValue());
-        }
-        return valor.toString();
+    private String formatar(BigDecimal valor) {
+        return valor.stripTrailingZeros().toPlainString();
     }
 
 
-    private Double arredondar(Double resultado, Integer decimais) {
-        if (decimais == null || resultado.isNaN() || resultado.isInfinite()) {
+    private BigDecimal arredondar(BigDecimal resultado, Integer decimais) {
+        if (decimais == null) {
             return resultado;
         }
-        return BigDecimal.valueOf(resultado)
-                .setScale(decimais, RoundingMode.HALF_UP)
-                .doubleValue();
+
+        return resultado.setScale(decimais, RoundingMode.HALF_UP);
     }
 }
