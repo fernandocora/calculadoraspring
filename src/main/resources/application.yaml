@@ -1,11 +1,9 @@
 spring:
   application:
     name: calculadoraspring
-
-
-jackson:
-  serialization:
-    write-bigdecimal-as-plain=true:
+  jackson:
+    serialization:
+      write-bigdecimal-as-plain: true
 
 jwt:
   secret: "segredo-para-jwt-1234567890-abcdefghijk"
@@ -13,5 +11,3 @@ jwt:
 
 server:
   port: 8042
-
-
