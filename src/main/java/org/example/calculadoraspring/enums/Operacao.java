@@ -15,7 +15,9 @@ public enum Operacao {
     SOMA(1, "soma", "+", BigDecimal::add),
     SUBTRACAO(2, "subtração", "-", BigDecimal::subtract),
     MULTIPLICACAO(3, "multiplicação", "*", BigDecimal::multiply),
-    DIVISAO(4, "divisão", "/", (a, b) -> a.divide(b, MathContext.DECIMAL128));
+    DIVISAO(4, "divisão", "/", (a, b) -> a.divide(b, MathContext.DECIMAL128)),
+    POTENCIACAO(5, "potência", "^", (a, b) -> a.pow(b.intValueExact())),
+    RAIZ(6, "raiz", "√", (a, b) -> BigDecimal.valueOf(Math.pow(a.doubleValue(), 1.0 / b.doubleValue())));
 
     private final int codigo;
     private final String descricao;

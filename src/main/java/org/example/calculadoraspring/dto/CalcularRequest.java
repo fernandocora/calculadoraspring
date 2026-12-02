@@ -19,8 +19,8 @@ public class CalcularRequest {
     private BigDecimal valor3;
 
     @NotNull(message = "O campo opt é obrigatório.")
-    @Min(value = 0, message = "O campo opt deve estar entre 0 e 4.")
-    @Max(value = 4, message = "O campo opt deve estar entre 0 e 4.")
+    @Min(value = 0, message = "O campo opt deve estar entre 0 e 6.")
+    @Max(value = 6, message = "O campo opt deve estar entre 0 e 6.")
     private Integer opt;
 
     @Min(0)

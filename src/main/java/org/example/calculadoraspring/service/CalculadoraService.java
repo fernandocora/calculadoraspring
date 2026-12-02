@@ -4,6 +4,7 @@ import org.example.calculadoraspring.dto.CalcularRequest;
 import org.example.calculadoraspring.dto.CalcularResponse;
 import org.example.calculadoraspring.enums.Operacao;
 import org.example.calculadoraspring.exception.DivisaoPorZeroException;
+import org.example.calculadoraspring.exception.Valor3Exception;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -18,6 +19,10 @@ public class CalculadoraService {
         BigDecimal valor1 = request.getValor1();
         BigDecimal valor2 = request.getValor2();
         BigDecimal valor3 = request.getValor3();
+
+        if ((operacao == Operacao.POTENCIACAO || operacao == Operacao.RAIZ) && valor3 != null) {
+            throw new Valor3Exception("O terceiro valor não pode ser informado em operações de potência ou raiz");
+        }
 
         if (operacao == Operacao.VALIDAR) {
             return criarResponseValidacao(operacao, valor1, valor2, valor3);
