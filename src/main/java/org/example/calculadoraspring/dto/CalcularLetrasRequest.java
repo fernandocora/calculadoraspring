@@ -12,4 +12,7 @@ public class CalcularLetrasRequest {
     @Size(max = 6, message = "A palavra deve ter no máximo 6 caracteres.")
     @Pattern(regexp = "^[A-Za-z]+$", message = "A palavra deve conter apenas letras de A a Z, sem acentos, espaços ou números.")
     private String palavra;
+
+    @Pattern(regexp = "Sim|Não", message = "cifra deve ser Sim ou Não")
+    private String cifra;
 }
