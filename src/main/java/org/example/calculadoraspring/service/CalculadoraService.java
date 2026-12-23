@@ -51,7 +51,6 @@ public class CalculadoraService {
         return valor.stripTrailingZeros().toPlainString();
     }
 
-
     private BigDecimal arredondar(BigDecimal resultado, Integer decimais) {
         if (decimais == null) {
             return resultado;

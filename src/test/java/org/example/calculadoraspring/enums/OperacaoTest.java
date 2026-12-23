@@ -2,6 +2,8 @@ package org.example.calculadoraspring.enums;
 
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -29,10 +31,10 @@ class OperacaoTest {
 
     @Test
     void aplicarCalculaOperacoesAritmeticas() {
-        assertEquals(15.0, Operacao.SOMA.aplicar(10.0, 5.0), 0.0);
-        assertEquals(5.0, Operacao.SUBTRACAO.aplicar(10.0, 5.0), 0.0);
-        assertEquals(50.0, Operacao.MULTIPLICACAO.aplicar(10.0, 5.0), 0.0);
-        assertEquals(2.5, Operacao.DIVISAO.aplicar(10.0, 4.0), 0.0);
+        assertEquals(new BigDecimal("15"), Operacao.SOMA.aplicar(new BigDecimal("10"), new BigDecimal("5")));
+        assertEquals(new BigDecimal("5"), Operacao.SUBTRACAO.aplicar(new BigDecimal("10"), new BigDecimal("5")));
+        assertEquals(new BigDecimal("50"), Operacao.MULTIPLICACAO.aplicar(new BigDecimal("10"), new BigDecimal("5")));
+        assertEquals(new BigDecimal("2.5"), Operacao.DIVISAO.aplicar(new BigDecimal("10"), new BigDecimal("4")));
     }
 
     @Test

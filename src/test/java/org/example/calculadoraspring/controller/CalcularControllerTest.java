@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.mock;
@@ -21,12 +23,12 @@ class CalcularControllerTest {
     @Test
     void calcularDelegaParaServiceERetorna200() {
         CalcularRequest request = new CalcularRequest();
-        request.setValor1(10.0);
-        request.setValor2(5.0);
+        request.setValor1(new BigDecimal("10"));
+        request.setValor2(new BigDecimal("5"));
         request.setOpt(1);
 
         CalcularResponse response =
-                new CalcularResponse("SOMA", 10.0, 5.0, 15.0, "Resultado da soma: 10 + 5 = 15.");
+                new CalcularResponse("SOMA", new BigDecimal("10"), new BigDecimal("5"), new BigDecimal("15"), "Resultado da soma: 10 + 5 = 15.");
         when(service.calcular(request)).thenReturn(response);
 
         ResponseEntity<CalcularResponse> result = controller.calcular(request);
