@@ -25,7 +25,7 @@ public class CalculadoraService {
         }
 
         if (operacao == Operacao.VALIDAR) {
-            return criarResponseValidacao(operacao, valor1, valor2, valor3);
+            return criarResponseValidacao(operacao, valor1, valor2);
         }
         if (operacao == Operacao.DIVISAO && valor2.signum() == 0) {
             throw new DivisaoPorZeroException();
@@ -45,9 +45,9 @@ public class CalculadoraService {
         return criarResponseResultado(operacao, valor1, valor2, valor3, resultado);
     }
 
-    private CalcularResponse criarResponseValidacao(Operacao operacao, BigDecimal valor1, BigDecimal valor2, BigDecimal valor3) {
+    private CalcularResponse criarResponseValidacao(Operacao operacao, BigDecimal valor1, BigDecimal valor2) {
         String mensagem = String.format("Valores válidos: valor1 = %s, valor2 = %s.", formatar(valor1), formatar(valor2));
-        return new CalcularResponse(operacao.name(), valor1, valor2, valor3, null, mensagem);
+        return new CalcularResponse(operacao.name(), valor1, valor2, null, mensagem);
     }
 
     private CalcularResponse criarResponseResultado(Operacao operacao, BigDecimal valor1, BigDecimal valor2,
@@ -63,7 +63,7 @@ public class CalculadoraService {
                 expressao,
                 formatar(resultado)
         );
-        return new CalcularResponse(operacao.name(), valor1, valor2, valor3, resultado, mensagem);
+        return new CalcularResponse(operacao.name(), valor1, valor2, resultado, mensagem);
     }
 
     private String formatar(BigDecimal valor) {
