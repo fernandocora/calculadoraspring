@@ -14,5 +14,5 @@ public class CalcularLetrasRequest {
     private String palavra;
 
     @Pattern(regexp = "Sim|Não", message = "cifra deve ser Sim ou Não")
-    private String cifra;
+    private String cifra = "Não";
 }
